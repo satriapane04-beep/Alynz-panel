@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alynz Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#120021,#050510);
+min-height:100vh;
+color:white;
+display:flex;
+justify-content:center;
+}
+
+.wrapper{
+width:390px;
+padding:20px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.topbar h2{
+color:#e056fd;
+}
+
+.profile{
+background:rgba(255,255,255,0.05);
+border:1px solid #7a00ff;
+padding:15px;
+border-radius:18px;
+display:flex;
+gap:15px;
+box-shadow:0 0 25px rgba(160,0,255,0.3);
+margin-bottom:20px;
+}
+
+.avatar{
+width:60px;
+height:60px;
+border-radius:50%;
+background:url('https://i.imgur.com/BoN9kdC.png');
+background-size:cover;
+border:2px solid #e056fd;
+}
+
+.role{
+font-size:12px;
+color:#e056fd;
+margin-top:5px;
+}
+
+.banner{
+margin-bottom:20px;
+border-radius:18px;
+overflow:hidden;
+border:1px solid #7a00ff;
+box-shadow:0 0 20px rgba(160,0,255,0.4);
+}
+
+.banner img{
+width:100%;
+opacity:0.8;
+}
+
+.tab-buttons{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab-buttons button{
+flex:1;
+padding:12px;
+border-radius:12px;
+border:1px solid #7a00ff;
+background:#14002b;
+color:#e056fd;
+cursor:pointer;
+transition:0.3s;
+}
+
+.tab-buttons button.active{
+background:linear-gradient(45deg,#7a00ff,#e056fd);
+color:white;
+box-shadow:0 0 15px rgba(224,86,253,0.7);
+}
+
+.label{
+margin:10px 0 5px;
+font-size:13px;
+color:#aaa;
+}
+
+input, select{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #7a00ff;
+background:#0e001a;
+color:white;
+margin-bottom:15px;
+outline:none;
+}
+
+.main-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:16px;
+font-size:16px;
+font-weight:600;
+background:linear-gradient(45deg,#7a00ff,#e056fd);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(224,86,253,0.8);
+transition:0.3s;
+}
+
+.main-btn:hover{
+transform:scale(1.05);
+}
+
+.process-box{
+margin-top:15px;
+}
+
+#statusText{
+font-size:13px;
+margin-bottom:8px;
+color:#e056fd;
+}
+
+.progress-bar{
+width:100%;
+height:12px;
+background:#0e001a;
+border-radius:10px;
+overflow:hidden;
+border:1px solid #7a00ff;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#7a00ff,#e056fd);
+transition:width 0.15s;
+box-shadow:0 0 15px rgba(224,86,253,0.8);
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+font-size:12px;
+color:#888;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="topbar">
+<h2>Hai, Alynz</h2>
+</div>
+
+<div class="profile">
+<div class="avatar"></div>
+<div>
+<h3>Alynz</h3>
+<div class="role">Role: OWNER • Exp: 99999-09-99</div>
+</div>
+</div>
+
+<div class="banner">
+<img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d">
+</div>
+
+<div class="tab-buttons">
+<button id="personalTab" class="active" onclick="switchTab('personal')">Personal</button>
+<button id="groupTab" onclick="switchTab('group')">Group</button>
+</div>
+
+<div id="personalSection">
+<div class="label">Nomor</div>
+<input type="text" placeholder="Contoh: +62xxxxxxxxxx">
+<div class="label">Pilih Mode</div>
+<select>
+<option>KENON</option>
+<option>INFFINITY CRASH</option>
+<option>BEKU PAYMENT</option>
+<option>CRASH FATAL</option>
+<option>BUG V1</option>
+<option>BUG V2</option>
+</select>
+</div>
+
+
+<div id="groupSection" class="hidden">
+<div class="label">Link Group</div>
+<input type="text" placeholder="https://chat.whatsapp.com">
+<div class="label">Pilih Mode</div>
+<select>
+<option>KENON</option>
+<option>INFFINITY CRASH</option>
+<option>BEKU PAYMENT</option>
+<option>CRASH FATAL</option>
+<option>BUG V1</option>
+<option>BUG V2</option>
+</select>
+</div>
+
+<button class="main-btn" onclick="startProcess()" id="runBtn">
+RUN PROCESS
+</button>
+
+<div class="process-box">
+<div id="statusText">SYSTEM READY</div>
+<div class="progress-bar">
+<div class="progress" id="progress"></div>
+</div>
+</div>
+
+<div class="footer">
+Powered by @alynz
+</div>
+
+</div>
+
+<script>
+function switchTab(tab){
+document.getElementById("personalTab").classList.remove("active");
+document.getElementById("groupTab").classList.remove("active");
+
+if(tab === "personal"){
+document.getElementById("personalSection").classList.remove("hidden");
+document.getElementById("groupSection").classList.add("hidden");
+document.getElementById("personalTab").classList.add("active");
+}else{
+document.getElementById("personalSection").classList.add("hidden");
+document.getElementById("groupSection").classList.remove("hidden");
+document.getElementById("groupTab").classList.add("active");
+}
+}
+
+function startProcess(){
+
+let progress = document.getElementById("progress");
+let statusText = document.getElementById("statusText");
+let btn = document.getElementById("runBtn");
+
+let width = 0;
+progress.style.width = "0%";
+btn.disabled = true;
+btn.innerHTML = "PROCESSING...";
+btn.style.background = "linear-gradient(45deg,#7a00ff,#e056fd)";
+statusText.style.color = "#e056fd";
+statusText.innerHTML = "INITIALIZING...";
+
+let interval = setInterval(function(){
+
+if(width >= 100){
+clearInterval(interval);
+
+statusText.innerHTML = "DONE ✔";
+statusText.style.color = "#00ff99";
+btn.innerHTML = "DONE ✔";
+btn.style.background = "linear-gradient(45deg,#00ff99,#00cc66)";
+
+setTimeout(function(){
+progress.style.width = "0%";
+statusText.innerHTML = "SYSTEM READY";
+statusText.style.color = "#e056fd";
+btn.innerHTML = "RUN PROCESS";
+btn.style.background = "linear-gradient(45deg,#7a00ff,#e056fd)";
+btn.disabled = false;
+}, 2000);
+
+}else{
+width += 3;
+progress.style.width = width + "%";
+
+if(width > 30) statusText.innerHTML = "PROCESSING...";
+if(width > 60) statusText.innerHTML = "FINALIZING...";
+if(width > 85) statusText.innerHTML = "COMPLETING...";
+}
+
+}, 100);
+
+}
+</script>
+
+</body>
+</html>
